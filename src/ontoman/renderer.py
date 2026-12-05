@@ -151,7 +151,7 @@ class OWL2FunctionalRenderer(OWLObjectRenderer):
     def __init__(
         self,
         short_form_provider: Callable[[OWLEntity], str] = _simple_short_form_provider,
-        no_render_thing=False,
+        no_render_thing: bool = False,
     ):
         """Create a new Functional Syntax renderer.
 
