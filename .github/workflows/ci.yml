@@ -30,3 +30,42 @@ jobs:
           python-version: ${{ matrix.python-version }}
       - run: uv sync --locked
       - run: uv run pytest
+
+  # On every push to main that passes lint + tests: if there are fix/feat/breaking commits
+  # since the last tag, bump the version, update CHANGELOG.md, commit, tag and push.
+  bump:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    needs: [lint, test]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    concurrency: release
+    outputs:
+      tag: ${{ steps.bump.outputs.tag }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: astral-sh/setup-uv@v5
+      - name: Bump version if there are releasable commits
+        id: bump
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          before=$(uv run --only-group dev cz version --project)
+          # 21 = NO_INCREMENT: only docs/chore/test/... commits since the last release.
+          uv run --only-group dev cz --no-raise 21 bump --yes
+          after=$(uv run --only-group dev cz version --project)
+          if [ "$before" != "$after" ]; then
+            git push --follow-tags origin HEAD:main
+            echo "tag=v$after" >> "$GITHUB_OUTPUT"
+          fi
+
+  release:
+    needs: bump
+    if: needs.bump.outputs.tag != ''
+    permissions:
+      contents: write
+    uses: ./.github/workflows/release.yml
+    with:
+      tag: ${{ needs.bump.outputs.tag }}

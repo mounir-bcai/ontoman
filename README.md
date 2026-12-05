@@ -45,13 +45,11 @@ Commit messages must follow `type(scope): description` (enforced by the `commit-
 
 Use `uv run cz commit` for an interactive prompt that writes the message for you.
 
-To release:
+Releases are automatic. On every push to `main` that passes CI, the `bump` job in
+`.github/workflows/ci.yml` checks the commits since the last tag. If any of them is a `fix`, `feat`
+or breaking change, it bumps the version, updates `CHANGELOG.md`, pushes a
+`bump: version X → Y` commit and a `vX.Y.Z` tag, and publishes a GitHub Release with that
+version's changelog section and the built package. Run `git pull` afterwards to get the bump commit.
 
-```bash
-uv run cz bump --dry-run          # preview the next version and changelog
-uv run cz bump                    # bump version, update CHANGELOG.md, commit and tag vX.Y.Z
-git push --follow-tags            # pushing the tag creates the GitHub Release
-```
-
-Pushing a `v*` tag runs `.github/workflows/release.yml`, which builds the package and
-publishes a GitHub Release with that version's `CHANGELOG.md` section and the built files.
+Preview what the next release will be with `uv run cz bump --dry-run`. Pushing a `v*` tag
+manually also creates a release (`.github/workflows/release.yml`).

@@ -1,8 +1,15 @@
 name: Release
 
+# Runs when a v* tag is pushed manually, or is called by ci.yml after an automatic bump
+# (tags pushed by GITHUB_TOKEN don't trigger workflows, hence the workflow_call).
 on:
   push:
     tags: ["v*"]
+  workflow_call:
+    inputs:
+      tag:
+        required: true
+        type: string
 
 permissions:
   contents: write
@@ -10,21 +17,23 @@ permissions:
 jobs:
   github-release:
     runs-on: ubuntu-latest
+    env:
+      TAG: ${{ inputs.tag || github.ref_name }}
     steps:
       - uses: actions/checkout@v4
         with:
-          fetch-depth: 0
+          ref: ${{ env.TAG }}
       - uses: astral-sh/setup-uv@v5
       - name: Build package
         run: uv build
       - name: Extract release notes for this tag
         run: |
-          awk -v tag="$GITHUB_REF_NAME" '
+          awk -v tag="$TAG" '
             /^## / { if (found) exit; if (index($0, "## " tag " ") == 1) { found = 1; next } }
             found
           ' CHANGELOG.md > release-notes.md
-          test -s release-notes.md || { echo "No CHANGELOG.md section for $GITHUB_REF_NAME"; exit 1; }
+          test -s release-notes.md || { echo "No CHANGELOG.md section for $TAG"; exit 1; }
       - name: Create GitHub Release
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh release create "$GITHUB_REF_NAME" dist/* --title "$GITHUB_REF_NAME" --notes-file release-notes.md
+        run: gh release create "$TAG" dist/* --title "$TAG" --notes-file release-notes.md
