@@ -45,7 +45,7 @@ Commit messages must follow `type(scope): description` (enforced by the `commit-
 | `perf` | make something faster | `perf(manager): cache punned IRIs` | `0.3.3` |
 | `refactor` | restructure code without changing behavior | `refactor: split manager.py into modules` | `0.3.3` |
 | `feat` | add a feature | `feat(query): add SPARQL export` | `0.4.0` |
-| `feat!` (or any type + `!`) | break existing usage (rename/remove API) | `feat!: rename OntologyManager.load to open` | `1.0.0` |
+| `feat!` or `BREAKING CHANGE` | break existing usage (rename/remove API) | `feat!: rename OntologyManager.load to open` | `1.0.0` |
 | `docs`, `test`, `chore`, `ci`, `style`, `build` | change anything else | `docs: explain release process` | no release |
 
 A breaking change can also be marked with a `BREAKING CHANGE: ...` line in the commit body.
