@@ -39,12 +39,19 @@ This project follows [Semantic Versioning](https://semver.org/), driven by
 
 Commit messages must follow `type(scope): description` (enforced by the `commit-msg` hook):
 
-| Commit                              | Bump while `0.x` | Bump from `1.0` |
-|-------------------------------------|------------------|-----------------|
-| `fix: ...`, `perf: ...`             | patch            | patch           |
-| `feat: ...`                         | minor            | minor           |
-| `feat!: ...` / `BREAKING CHANGE:`   | minor            | major           |
-| `docs:`, `test:`, `chore:`, `ci:`, `refactor:`, ... | none | none   |
+| Type | Use it when you... | Example commit message | Next release (if current is `0.3.2`) |
+|------|--------------------|------------------------|--------------------------------------|
+| `fix` | fix a bug | `fix(axiom): handle empty class expressions` | `0.3.3` |
+| `perf` | make something faster | `perf(manager): cache punned IRIs` | `0.3.3` |
+| `refactor` | restructure code without changing behavior | `refactor: split manager.py into modules` | `0.3.3` |
+| `feat` | add a feature | `feat(query): add SPARQL export` | `0.4.0` |
+| `feat!` (or any type + `!`) | break existing usage (rename/remove API) | `feat!: rename OntologyManager.load to open` | `1.0.0` |
+| `docs`, `test`, `chore`, `ci`, `style`, `build` | change anything else | `docs: explain release process` | no release |
+
+A breaking change can also be marked with a `BREAKING CHANGE: ...` line in the commit body.
+
+When several commits are released together, the biggest change wins: one `feat` plus three `fix`
+commits gives `0.4.0`.
 
 Use `uv run cz commit` for an interactive prompt that writes the message for you.
 

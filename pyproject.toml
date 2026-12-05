@@ -87,7 +87,5 @@ version_provider = "uv"
 tag_format = "v$version"
 # Annotated tags are required for `git push --follow-tags` to push them.
 annotated_tag = true
-# While on 0.x, breaking changes bump MINOR instead of jumping to 1.0.0.
-major_version_zero = true
 update_changelog_on_bump = true
 changelog_incremental = true
