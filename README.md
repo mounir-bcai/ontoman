@@ -30,6 +30,19 @@ uv run ruff format .              # format
 Docstrings follow the [Google style](https://google.github.io/styleguide/pyguide.html#38-comments-and-docstrings),
 enforced by ruff (`D` rules). Every public module, class, function and method needs one.
 
+## Documentation
+
+Docs are built with [Zensical](https://zensical.org/) (the successor of Material for MkDocs, using
+the same `mkdocs.yml`) and published
+to <https://mounir-bcai.github.io/ontoman/> on every push to `main`. Pages live in `docs/`. The API
+reference is generated from the docstrings by [mkdocstrings](https://mkdocstrings.github.io/), so to
+document a module, add `::: ontoman.<module>` to a page and list the page in `mkdocs.yml`.
+
+```bash
+uv run zensical serve --open       # live preview at http://localhost:8000/ontoman/
+uv run zensical build --strict     # same check as CI: fails on broken links
+```
+
 ## Versioning & releases
 
 This project follows [Semantic Versioning](https://semver.org/), driven by

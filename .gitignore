@@ -19,3 +19,7 @@ htmlcov/
 .vscode/
 .idea/
 .DS_Store
+
+# Docs build output
+site/
+.cache/

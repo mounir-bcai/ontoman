@@ -27,6 +27,13 @@ dev = [
     "pre-commit>=4",
     "commitizen>=4.20.1",
 ]
+docs = [
+    "mkdocstrings[python]>=1.0.8",
+    "zensical>=0.1.5",
+]
+
+[tool.uv]
+default-groups = ["dev", "docs"]
 
 [build-system]
 requires = ["hatchling"]
