@@ -12,9 +12,7 @@ def get_types(
     reasoner: SyncReasoner,
     direct=False,
 ) -> set[OWLClassExpression]:
-    """
-    Get the types of an individual using the reasoner.
-    """
+    """Get the types of an individual using the reasoner."""
     # Use the reasoner to get the types of the individual
     j_reasoner = reasoner._owlapi_reasoner
     j_ind = ontology.mapper.map_(individual)

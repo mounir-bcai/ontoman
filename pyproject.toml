@@ -58,18 +58,28 @@ select = [
     "I",   # isort
     "B",   # bugbear
     "UP",  # pyupgrade
+    "D",   # pydocstyle (Google convention, see below)
 ]
 ignore = [
     "E501", # line length is handled by the formatter
+    "D105", # magic methods don't need docstrings
+    "D107", # Google style documents __init__ args in the class docstring
 ]
 
+[tool.ruff.lint.pydocstyle]
+convention = "google"
+
 [tool.ruff.lint.per-file-ignores]
+"tests/**" = ["D"]
 # Baseline of pre-existing issues in the original code: remove entries as they get fixed.
-"src/ontoman/functional_parse.py" = ["B904"]
-"src/ontoman/functional_render.py" = ["UP031"]
-"src/ontoman/manager.py" = ["B007", "F841", "UP007"]
-"src/ontoman/query.py" = ["B007", "B904"]
-"src/ontoman/renderer.py" = ["UP031"]
+# D100-D103 = missing module/class/method/function docstrings.
+"src/ontoman/axiom.py" = ["D100", "D103"]
+"src/ontoman/functional_parse.py" = ["B904", "D100", "D101", "D102"]
+"src/ontoman/functional_render.py" = ["UP031", "D102", "D103"]
+"src/ontoman/manager.py" = ["B007", "F841", "UP007", "D100", "D101", "D102", "D103"]
+"src/ontoman/query.py" = ["B007", "B904", "D100", "D101"]
+"src/ontoman/renderer.py" = ["UP031", "D100", "D101", "D102"]
+"src/ontoman/utils.py" = ["D100"]
 
 [tool.commitizen]
 name = "cz_conventional_commits"

@@ -819,6 +819,7 @@ class OntologyManager:
             label (Optional[str]): An optional human-readable label for the individual.
             comment (Optional[str]): An optional human-readable comment for the individual, which serves as a description or definition for the individual.
             documentation (Optional[str]): An optional human-readable documentation for the individual, which can be used to provide additional information or context about the individual (e.g., if it is deprecated, or is part of an ontology design pattern). This will be stored in a separate documentation namespace.
+
         Returns:
             The OWLNamedIndividual object that was declared in the ontology.
         """
@@ -1012,6 +1013,7 @@ class OntologyManager:
 
     def add_axiom(self, axiom: OWLAxiom) -> None:
         """Add an axiom to the ontology. Note that all entities in the axiom must already exist in the ontology.
+
         If they do not, you must declare them first using declare_class(), declare_object_property(), declare_datatype_property(), or declare_named_individual().
 
         Args:
@@ -1584,6 +1586,8 @@ class OntologyManager:
 
         Args:
             axiom: An OWL axiom (e.g., OWLSubClassOfAxiom, OWLObjectPropertyAssertionAxiom, etc.) to be checked in the ontology.
+            ignore_annotations: If True, the axiom matches regardless of its annotations. Defaults to False.
+            include_imports_closure: If True, also search the ontologies in the imports closure. Defaults to False.
 
         Returns:
             True if the ontology contains the axiom, False otherwise.
@@ -1634,6 +1638,7 @@ class OntologyManager:
 
     def import_static(self, ontology_managers: list["OntologyManager"]) -> None:
         """Import a snapshot of the ontologies from other OntologyManager instances into this ontology manager.
+
         This is useful for combining multiple ontologies into a single ontology.
 
         Args:
@@ -1809,6 +1814,7 @@ class OntologyManager:
 
         Args:
             axiom (OWLAxiom): The OWL axiom to check for entailment.
+            timeout (int): Maximum time in seconds for the reasoner. Defaults to 100.
 
         Returns:
             bool: True if the axiom is entailed by the ontology, False otherwise.
@@ -1827,8 +1833,9 @@ class OntologyManager:
     def _annotation_asertion_axioms(
         self, entity: OWLEntity, include_imports_closure: bool = True
     ) -> Iterable[OWLAnnotationAssertionAxiom]:
-        """Gets the annotation assertion axioms about the given entity in this ontology, e.g. its
-        `rdfs:label`/`rdfs:comment` or any other `owl:AnnotationProperty` assertion.
+        """Gets the annotation assertion axioms about the given entity in this ontology.
+
+        For example its `rdfs:label`/`rdfs:comment` or any other `owl:AnnotationProperty` assertion.
 
         Args:
             entity: The entity (or its IRI directly) to get annotation assertions for.
@@ -1846,9 +1853,7 @@ class OntologyManager:
         )
 
     def get_entity_info(self, entity: OWLEntity | IRI) -> dict[str, Any]:
-        """
-        Get information about an entity in the ontology.
-        """
+        """Get information about an entity in the ontology."""
         logger.info(f"Getting information about entity: {entity}")
         # Check if the entity is in the ontology's signature, including imports
         if isinstance(entity, OWLEntity):
@@ -1881,6 +1886,7 @@ class OntologyManager:
 
 def _make_punning_graph(ontology_managers: list[OntologyManager]) -> nx.Graph:
     """Make a graph of punned IRIs from a list of ontology managers.
+
     Each node in the graph represents an IRI, or a manager, and a labeled edge between an IRI and a manager indicates that the IRI is used in that manager.
     Edge labels indicate the type of entity (class, object property, data property, or individual) that the IRI is used for in that manager.
 
@@ -1890,7 +1896,6 @@ def _make_punning_graph(ontology_managers: list[OntologyManager]) -> nx.Graph:
     Returns:
         nx.Graph: A NetworkX graph representing the punned IRIs and their usage across the ontology managers.
     """
-
     graph = nx.MultiDiGraph()
     # Add ontology managers as nodes
     for om in ontology_managers:
@@ -1940,6 +1945,7 @@ def _make_punning_report(
     punning_graph: nx.MultiDiGraph,
 ) -> dict[str, dict[str, list[str]]]:
     """Make a report of punned IRIs from a punning graph.
+
     The report is a dictionary where each key is a punned IRI, and the value is another dictionary with keys "classes", "object_properties", "data_properties", and "named_individuals", each containing a list of ontology manager names where the IRI is used for that type of entity.
 
     Args:
@@ -2087,6 +2093,7 @@ def check_output(
         ontology_manager (OntologyManager): An instance of the OntologyManager class to be checked.
         require_annotations (bool): If True, all entities in the ontology must have rdfs:label and rdfs:comment annotations. Defaults to False.
         require_disjointness (bool): If True, the ontology must contain some disjointness axioms. Defaults to False.
+        timeout (int): Maximum time in seconds for the consistency check. Defaults to 300.
 
     Returns:
         bool: True if the ontology was successfully submitted, False otherwise.
@@ -2210,6 +2217,7 @@ def track_provenance(
     Args:
         axiom: An OWL axiom (e.g., OWLSubClassOfAxiom, OWLObjectPropertyAssertionAxiom, etc.) to track in the ontology manager.
         ontology_manager: An instance of the OntologyManager class to be checked.
+        include_self: If True, also check the given ontology manager itself, not only its imports. Defaults to True.
 
     Returns:
         A list of ontology manager names where the axiom is found.

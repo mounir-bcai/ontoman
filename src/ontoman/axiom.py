@@ -40,12 +40,16 @@ from owlapy.owl_property import (
 
 
 def extract_taxonomy(ontology: SyncOntology) -> SyncOntology:
-    """Extract the taxonomy from the given ontology, which consists of only:
+    """Extract the taxonomy from the given ontology.
+
+    The taxonomy consists of only:
+
     - Atomic subclass axioms (A ⊑ B where A and B are atomic concepts)
     - Atomic class assertions (A(a) where A is an atomic concept and a is an individual)
     - Atomic equivalent classes axioms (A ≡ B where A and B are atomic concepts)
     - Atomic disjoint classes axioms (A ⊓ B ⊑ ⊥ where A and B are atomic concepts)
-     The extracted taxonomy will be a new ontology that only contains the above axioms, and the classes and individuals that appear in those axioms.
+
+    The extracted taxonomy will be a new ontology that only contains the above axioms, and the classes and individuals that appear in those axioms.
 
     Args:
         ontology (SyncOntology): The input ontology.
@@ -83,13 +87,17 @@ def extract_taxonomy(ontology: SyncOntology) -> SyncOntology:
 
 
 def extract_schema(ontology: SyncOntology) -> SyncOntology:
-    """Extract the schema from the given ontology, which consists of only:
+    """Extract the schema from the given ontology.
+
+    The schema consists of only:
+
     - Atomic subclass axioms (A ⊑ B where A and B are atomic concepts)
     - Atomic class assertions (A(a) where A is an atomic concept and a is an individual)
     - Atomic equivalent classes axioms (A ≡ B where A and B are atomic concepts)
     - Atomic disjoint classes axioms (A ⊓ B ⊑ ⊥ where A and B are atomic concepts)
     - Domain and range axioms for object properties (e.g., ∃R.⊤ ⊑ C for domain, ⊤ ⊑ ∀R.C for range, where R is an atomic object property and C is an atomic concept)
-     The extracted schema will be a new ontology that only contains the above axioms, and the classes and individuals that appear in those axioms.
+
+    The extracted schema will be a new ontology that only contains the above axioms, and the classes and individuals that appear in those axioms.
 
     Args:
         ontology (SyncOntology): The input ontology.
@@ -134,6 +142,7 @@ def extract_schema(ontology: SyncOntology) -> SyncOntology:
 
 def is_tautology_simple(owl_axiom: OWLAxiom) -> bool:
     """Check if the given OWL axiom is a tautology.
+
     Uses only simple patterns rather than the rigorous check (empty ontology => axiom).
     """
     if isinstance(owl_axiom, OWLSubClassOfAxiom):
@@ -211,6 +220,7 @@ def is_tautology_simple(owl_axiom: OWLAxiom) -> bool:
 
 def is_tautology(owl_axiom: OWLAxiom) -> bool:
     """Check if the given OWL axiom is a tautology.
+
     Uses a rigorous check (empty ontology => axiom).
     """
     # Fast check for simple tautologies
@@ -228,10 +238,12 @@ def is_tautology(owl_axiom: OWLAxiom) -> bool:
 
 def is_atomic_ce(ce: OWLClassExpression) -> bool:
     """Check if the given OWL class expression is an atomic concept.
+
     An atomic concept is either a named class, its negation, or a single individual.
 
     Args:
         ce (OWLClassExpression): The OWL class expression to check.
+
     Returns:
         bool: True if the class expression is an atomic concept, False otherwise.
     """
@@ -251,10 +263,12 @@ def is_atomic_ce(ce: OWLClassExpression) -> bool:
 
 def is_atomic_ope(ope: OWLObjectPropertyExpression) -> bool:
     """Check if the given OWL object property expression is an atomic object property.
+
     An atomic object property is a named object property.
 
     Args:
         ope (OWLObjectPropertyExpression): The OWL object property expression to check.
+
     Returns:
         bool: True if the object property expression is an atomic object property, False otherwise.
     """
@@ -265,10 +279,12 @@ def is_atomic_ope(ope: OWLObjectPropertyExpression) -> bool:
 
 def is_atomic_dpe(dpe: OWLDataPropertyExpression) -> bool:
     """Check if the given OWL data property expression is an atomic data property.
+
     An atomic data property is a named data property.
 
     Args:
         dpe (OWLDataPropertyExpression): The OWL data property expression to check.
+
     Returns:
         bool: True if the data property expression is an atomic data property, False otherwise.
     """
@@ -292,11 +308,13 @@ def is_atomic_property_subsumption(owl_axiom: OWLAxiom) -> bool:
 
 def is_atomic_subsumption(owl_axiom: OWLAxiom) -> bool:
     """Check if the given OWL axiom is an atomic subsumption axiom.
+
     An atomic subsumption axiom is a subclass axiom where both the subclass and superclass are atomic concepts.
     An atomic concept is either a named class, its negation, or a single individual.
 
     Args:
         owl_axiom (OWLAxiom): The OWL axiom to check.
+
     Returns:
         bool: True if the axiom is an atomic subsumption axiom, False otherwise.
     """
@@ -322,6 +340,7 @@ def is_atomic_subsumption(owl_axiom: OWLAxiom) -> bool:
 
 def is_atomic_subclass_of(owl_axiom: OWLSubClassOfAxiom) -> bool:
     """Check if the given OWL SubClassOf axiom is an atomic subclass axiom.
+
     An atomic subclass axiom is a subclass axiom where both the subclass and superclass are atomic concepts.
 
     Args:
@@ -341,6 +360,7 @@ def is_atomic_subclass_of(owl_axiom: OWLSubClassOfAxiom) -> bool:
 
 def is_atomic_class_assertion(owl_axiom: OWLClassAssertionAxiom) -> bool:
     """Check if the given OWL ClassAssertion axiom is an atomic class assertion axiom.
+
     An atomic class assertion axiom is a class assertion axiom where the class expression is an atomic concept.
 
     Args:
@@ -361,6 +381,7 @@ def is_atomic_class_assertion(owl_axiom: OWLClassAssertionAxiom) -> bool:
 
 def is_atomic_equivalent_classes(owl_axiom: OWLEquivalentClassesAxiom) -> bool:
     """Check if the given OWL EquivalentClasses axiom is an atomic equivalent classes axiom.
+
     An atomic equivalent classes axiom is an equivalent classes axiom with two operands where both class expressions are atomic concepts.
 
     Args:
@@ -382,6 +403,7 @@ def is_atomic_equivalent_classes(owl_axiom: OWLEquivalentClassesAxiom) -> bool:
 
 def is_atomic_disjoint_classes(owl_axiom: OWLDisjointClassesAxiom) -> bool:
     """Check if the given OWL DisjointClasses axiom is an atomic disjoint classes axiom.
+
     An atomic disjoint classes axiom is a disjoint classes axiom with two operands where both class expressions are atomic concepts.
 
     Args:

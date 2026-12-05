@@ -74,8 +74,8 @@ class OntologyQueryTools:
         self.timeout = timeout
 
     def load_bgp_dataset(self):
-        """
-        Load the BGP dataset for the ontology.
+        """Load the BGP dataset for the ontology.
+
         This is only needed if you want to execute SPARQL queries on the ontology.
         """
         if not self.enabled_bgp:
@@ -91,43 +91,31 @@ class OntologyQueryTools:
         self.dataset = BGPDataSet(self.ontology_manager.ontology)
 
     def get_prefixes(self) -> dict:
-        """
-        Get the prefixes from the ontology.
-        """
+        """Get the prefixes from the ontology."""
         return self.ontology.get_prefixes()
 
     def set_prefix(self, prefix: str, uri: str):
-        """
-        Set a prefix in the ontology.
-        """
+        """Set a prefix in the ontology."""
         self.ontology.set_prefix(prefix, uri)
         self.sfp.set_prefix(prefix, uri)
 
     def remove_prefix(self, prefix: str):
-        """
-        Remove a prefix from the ontology.
-        """
+        """Remove a prefix from the ontology."""
         self.ontology.remove_prefix(prefix)
         self.sfp.remove_prefix(prefix)
 
     def reset_reasoner(self):
-        """
-        Reset the reasoner to ensure it is up-to-date with the ontology.
-        """
+        """Reset the reasoner to ensure it is up-to-date with the ontology."""
         logger.info("Resetting reasoner")
         self.reasoner = SyncReasoner(self.ontology, reasoner=self.reasoner_name)
 
     def has_consistent_ontology(self) -> bool:
-        """
-        Check if the ontology is consistent.
-        """
+        """Check if the ontology is consistent."""
         logger.info("Checking if ontology is consistent")
         return self.reasoner.has_consistent_ontology()
 
     def _get_subclasses(self, class_expression: OWLClassExpression) -> list[OWLClass]:
-        """
-        Get the subclasses of a class expression under the open-world assumption.
-        """
+        """Get the subclasses of a class expression under the open-world assumption."""
         self.ontology_manager._check_if_in_signature(list(class_expression.signature()))
         subclasses = list(
             self.reasoner.sub_classes(class_expression, direct=False, include_bottom_entity=False)
@@ -140,9 +128,7 @@ class OntologyQueryTools:
         return subclasses
 
     def parse_ce(self, ce_str: str) -> OWLClassExpression:
-        """
-        Parse a class expression in OWL functional syntax.
-        """
+        """Parse a class expression in OWL functional syntax."""
         logger.info(f"Parsing class expression: {ce_str}")
         axiom = f"SubClassOf({ce_str} owl:Thing)"
         try:
@@ -155,8 +141,8 @@ class OntologyQueryTools:
         return ce
 
     def get_subclasses(self, class_expression: str) -> list[str]:
-        """
-        Get the subclasses of a class expression under the open-world assumption.
+        """Get the subclasses of a class expression under the open-world assumption.
+
         Prefixes from the ontology are accepted.
         """
         ce = self.parse_ce(class_expression)
@@ -187,17 +173,15 @@ class OntologyQueryTools:
         return subclasses_str
 
     def _get_individuals(self, class_expression: OWLClassExpression) -> list[OWLNamedIndividual]:
-        """
-        Get the named individuals of a class expression under the open-world assumption.
-        """
+        """Get the named individuals of a class expression under the open-world assumption."""
         self.ontology_manager._check_if_in_signature(list(class_expression.signature()))
         individuals = list(self.reasoner.instances(class_expression, direct=False))
         logger.info(f"Found {len(individuals)} individuals of class expression: {class_expression}")
         return individuals
 
     def get_individuals(self, class_expression: str) -> list[str]:
-        """
-        Get the named individuals of a class expression under the open-world assumption.
+        """Get the named individuals of a class expression under the open-world assumption.
+
         Prefixes from the ontology are accepted.
         """
         logger.info(f"Getting individuals of class expression: {class_expression}")
@@ -226,8 +210,8 @@ class OntologyQueryTools:
         return individuals_str
 
     def get_not_subclasses(self, class_expression: str) -> list[str]:
-        """
-        Get the subclasses of the complement of a class expression under the open-world assumption.
+        """Get the subclasses of the complement of a class expression under the open-world assumption.
+
         Prefixes from the ontology are accepted.
         """
         logger.info(f"Getting subclasses of the complement of class expression: {class_expression}")
@@ -250,8 +234,8 @@ class OntologyQueryTools:
         return subclasses_str
 
     def get_not_individuals(self, class_expression: str) -> list[str]:
-        """
-        Get the named individuals of the complement of a class expression under the open-world assumption.
+        """Get the named individuals of the complement of a class expression under the open-world assumption.
+
         Prefixes from the ontology are accepted.
         """
         logger.info(
@@ -274,8 +258,8 @@ class OntologyQueryTools:
         return individuals_str
 
     def _check_entailed(self, axiom: OWLAxiom) -> bool:
-        """
-        Check if an axiom is entailed by the ontology.
+        """Check if an axiom is entailed by the ontology.
+
         Note that this runs under the open-world assumption, so if the axiom is not entailed, it does not mean that it is false.
         """
         self.ontology_manager._check_if_in_signature(list(axiom.signature()))
@@ -284,8 +268,8 @@ class OntologyQueryTools:
         return result
 
     def check_entailed(self, axiom: str) -> bool:
-        """
-        Check if an axiom in OWL Functional Syntax is entailed by the ontology.
+        """Check if an axiom in OWL Functional Syntax is entailed by the ontology.
+
         Note that this runs under the open-world assumption, so if the axiom is not entailed, it does not mean that it is false.
         Prefixes from the ontology are accepted.
         """
@@ -298,9 +282,7 @@ class OntologyQueryTools:
         return self._check_entailed(axiom)
 
     def _get_types(self, individual: OWLNamedIndividual) -> list[OWLClass]:
-        """
-        Get the types of an individual using the reasoner.
-        """
+        """Get the types of an individual using the reasoner."""
         self.ontology_manager._check_if_in_signature(list(individual.signature()))
         types = get_types(self.ontology, individual, self.reasoner, direct=False)
         logger.info(
@@ -309,8 +291,8 @@ class OntologyQueryTools:
         return list(types)
 
     def get_types(self, individual: str) -> list[str]:
-        """
-        Get the types of an individual in OWL Functional Syntax using the reasoner.
+        """Get the types of an individual in OWL Functional Syntax using the reasoner.
+
         Prefixes from the ontology are accepted.
         """
         logger.info(f"Getting types of individual: {individual}")
@@ -339,8 +321,8 @@ class OntologyQueryTools:
         return types_str
 
     def _get_explanation(self, axiom: OWLAxiom) -> list[OWLAxiom]:
-        """
-        Get an explanation for an axiom.
+        """Get an explanation for an axiom.
+
         Note that this runs under the open-world assumption, so if the axiom is not entailed, it does not mean that it is false.
         """
         self.ontology_manager._check_if_in_signature(list(axiom.signature()))
@@ -352,8 +334,8 @@ class OntologyQueryTools:
         return shortest_explanation
 
     def get_explanation(self, axiom: str) -> list[str]:
-        """
-        Get a justification for an entailed axiom in OWL Functional Syntax.
+        """Get a justification for an entailed axiom in OWL Functional Syntax.
+
         Note that this runs under the open-world assumption, so if the axiom is not entailed, it does not mean that it is false.
         Prefixes from the ontology are accepted.
         """
@@ -376,9 +358,7 @@ class OntologyQueryTools:
         return explanation_str
 
     def get_object_properties(self) -> list[str]:
-        """
-        Get the object properties in the ontology.
-        """
+        """Get the object properties in the ontology."""
         logger.info("Getting object properties in the ontology")
         object_properties = self.ontology_manager.object_properties(True)
 
@@ -392,9 +372,7 @@ class OntologyQueryTools:
         return object_properties_str
 
     def get_data_properties(self) -> list[str]:
-        """
-        Get the data properties in the ontology.
-        """
+        """Get the data properties in the ontology."""
         logger.info("Getting data properties in the ontology")
         data_properties = self.ontology_manager.data_properties(True)
 
@@ -408,9 +386,7 @@ class OntologyQueryTools:
         return data_properties_str
 
     def get_classes(self) -> list[str]:
-        """
-        Get the classes in the ontology.
-        """
+        """Get the classes in the ontology."""
         logger.info("Getting classes in the ontology")
         classes = self.ontology_manager.classes(True)
 
@@ -424,9 +400,7 @@ class OntologyQueryTools:
         return classes_str
 
     def get_named_individuals_in_ontology(self) -> list[str]:
-        """
-        Get the named individuals in the ontology.
-        """
+        """Get the named individuals in the ontology."""
         logger.info("Getting named individuals in the ontology")
         individuals = self.ontology_manager.named_individuals(True)
 
@@ -440,8 +414,8 @@ class OntologyQueryTools:
         return individuals_str
 
     def get_info(self, entity_str: str) -> dict:
-        """
-        Get information about an entity with an IRI in the ontology.
+        """Get information about an entity with an IRI in the ontology.
+
         It has to be an IRI, full or prefixed.
         If full, it has to be between angle brackets, e.g. <http://example.org/MyClass>.
         """
@@ -484,8 +458,8 @@ class OntologyQueryTools:
         return results
 
     def execute_sparql_bgp(self, sparql_query: str) -> list[dict]:
-        """
-        Execute a SPARQL query on the ontology.
+        r"""Execute a SPARQL query on the ontology.
+
         The query is reasoning-aware and accounts for ontological BGPs.
         All prefixes must be indicated in the query header.
 
@@ -539,9 +513,7 @@ class OntologyQueryTools:
         return results_list
 
     def close(self):
-        """
-        Close the reasoner and free resources.
-        """
+        """Close the reasoner and free resources."""
         logger.info("Closing reasoner")
         self.reasoner.close()
 

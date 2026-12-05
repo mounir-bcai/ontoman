@@ -45,6 +45,7 @@ def contains_axiom(
     include_imports_closure: bool = False,
 ) -> bool:
     """Check if an ontology contains a certain axiom.
+
     This is a monkey patch that supports ontology imports.
     TODO: This should be implemented in OWLAPY instead.
 
@@ -81,7 +82,6 @@ def merge_ontologies(
     Returns:
         SyncOntology: The merged ontology.
     """
-
     from org.semanticweb.owlapi.model import IRI as owlapi_IRI
 
     if not ontologies:

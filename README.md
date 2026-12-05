@@ -27,6 +27,9 @@ uv run ruff check .               # lint
 uv run ruff format .              # format
 ```
 
+Docstrings follow the [Google style](https://google.github.io/styleguide/pyguide.html#38-comments-and-docstrings),
+enforced by ruff (`D` rules). Every public module, class, function and method needs one.
+
 ## Versioning & releases
 
 This project follows [Semantic Versioning](https://semver.org/), driven by

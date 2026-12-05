@@ -142,7 +142,7 @@ def _fallback_provider(o: OWLObject) -> str:
 
 
 class OWL2FunctionalRenderer(OWLObjectRenderer):
-    """Functional Syntax renderer for OWL Objects"""
+    """Functional Syntax renderer for OWL Objects."""
 
     __slots__ = "_sfp", "_no_render_thing"
 
@@ -153,7 +153,7 @@ class OWL2FunctionalRenderer(OWLObjectRenderer):
         short_form_provider: Callable[[OWLEntity], str] = _simple_short_form_provider,
         no_render_thing=False,
     ):
-        """Create a new Functional Syntax renderer
+        """Create a new Functional Syntax renderer.
 
         Args:
             short_form_provider: custom short form provider

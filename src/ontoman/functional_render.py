@@ -107,6 +107,7 @@ def _simple_short_form_functional_provider(
 
 class SimpleShortFormFunctionalProvider:
     """A simple short form provider for OWL entities that uses the functional syntax.
+
     Prioritized over the function _simple_short_form_functional_provider, which searches through the namespaces in constant time, this class allows for a more flexible approach to short form rendering by allowing the user to specify additional namespaces and their corresponding prefixes.
     """
 
@@ -150,7 +151,7 @@ class SimpleShortFormFunctionalProvider:
 
 
 class FunctionalOWLSyntaxOWLObjectRenderer(OWLObjectRenderer):
-    """Functional Syntax renderer for OWL Objects"""
+    """Functional Syntax renderer for OWL Objects."""
 
     __slots__ = "_sfp", "_no_render_thing"
 
@@ -161,7 +162,7 @@ class FunctionalOWLSyntaxOWLObjectRenderer(OWLObjectRenderer):
         short_form_provider: Callable[[OWLEntity], str] = _simple_short_form_functional_provider,
         no_render_thing=False,
     ):
-        """Create a new Functional Syntax renderer
+        """Create a new Functional Syntax renderer.
 
         Args:
             short_form_provider: custom short form provider
