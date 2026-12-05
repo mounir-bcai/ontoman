@@ -1,6 +1,6 @@
 [project]
 name = "ontoman"
-version = "0.1.0"
+version = "0.1.1"
 description = "Utilities for managing, rendering and querying OWL ontologies on top of owlapy."
 readme = "README.md"
 requires-python = ">=3.11"
